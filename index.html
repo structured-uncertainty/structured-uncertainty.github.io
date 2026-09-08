@@ -345,7 +345,7 @@
                 </div>
                 <div class="content has-text-justified" style="margin-top: 1rem;">
                     <p>
-                      <b>Posterior Inference in Inverse Problems:</b> (a) True complex multimodal posterior. (b) Spherical VI wastes probability mass on unlikely regions and underestimates variance. (c)  <b>Structured SIR</b> allows selection of high probability samples at both learning/inference time, which enables broader posterior characterisation. Moreover, the structured Gaussian allows assigning probability mass to higher density areas improving the efficiency of sampling.
+                      <b>Posterior Inference in Inverse Problems:</b> (a) True complex multimodal posterior. (b) Spherical VI wastes probability mass on unlikely regions and underestimates variance. (c)  <b>Structured SIR</b> (Sampled Importance Resampling) allows selection of high probability samples at both learning/inference time, which enables broader posterior characterisation. Moreover, the structured Gaussian allows assigning probability mass to higher density areas improving the efficiency of sampling.
                     </p>
                 </div>
             </div>
@@ -367,13 +367,118 @@
             In this work, we present a memory and computationally efficient inference method, Structured SIR, that enables expressive, multi-modal, characterisation of uncertainty with high quality samples. We propose the use of a Sampled Importance Resampling (SIR) algorithm with a novel memory-efficient high-dimensional covariance parameterisation as the sum of a low-rank covariance and a sparse, spatially structured Cholesky precision factor. This structure enables capturing complex spatial correlations while remaining computationally tractable.
           </p>
           <p>
-            We evaluate the efficacy of this approach in 3D dense image registration of brain MRI data, which is a very high-dimensional problem. We demonstrate that our proposed method produces uncertainty estimates that are significantly better calibrated than those produced by variational methods, achieving equivalent or better accuracy. Crucially, we show that the model yields highly structured multi-modal posterior distributions, enable effective and efficient uncertainty quantification.
+            We evaluate the efficacy of this approach in 3D dense image registration of brain MRI data, which is a very high-dimensional problem. We demonstrate that our proposed method produces uncertainty estimates that are significantly better calibrated than those produced by variational methods, achieving equivalent or better accuracy. Crucially, we show that the model yields highly structured multi-modal posterior distributions, allowing effective and efficient uncertainty quantification.
           </p>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<!-- <div style="margin-top: 1.5rem;"></div> -->
+
+<section class="section has-background-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 section-title has-text-centered">Experimental Results</h2>
+
+    <div class="columns is-centered">
+      <!-- Video 1 -->
+      <div class="column is-half">
+        <div class="video-wrapper">
+          <video autoplay loop muted playsinline class="video-js" style="width:100%; border-radius: 8px;">
+            <source src="./static/videos/VI_5_samples_ordered_x.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <p class="has-text-centered is-size-6 has-text-grey mt-2">
+          Standard Variational Result (Video)
+        </p>
+      </div>
+
+      <!-- Video 2 -->
+      <div class="column is-half">
+        <div class="video-wrapper">
+          <video autoplay loop muted playsinline style="width:100%; border-radius: 8px;">
+            <source src="./static/videos/SIR_5_samples_ordered_x.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <p class="has-text-centered is-size-6 has-text-grey mt-2">
+          Our Structured SIR Result (Video)
+        </p>
+      </div>
+    </div>
+
+    <div class="columns is-centered">
+      <!-- Video 1 -->
+      <div class="column is-half">
+        <div class="video-wrapper">
+          <video autoplay loop muted playsinline class="video-js" style="width:100%; border-radius: 8px;">
+            <source src="./static/videos/VI_8_samples_ordered_z.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <p class="has-text-centered is-size-6 has-text-grey mt-2">
+          Standard Variational Result (Video)
+        </p>
+      </div>
+
+      <!-- Video 2 -->
+      <div class="column is-half">
+        <div class="video-wrapper">
+          <video autoplay loop muted playsinline style="width:100%; border-radius: 8px;">
+            <source src="./static/videos/SIR_8_samples_ordered_z.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <p class="has-text-centered is-size-6 has-text-grey mt-2">
+          Our Structured SIR Result (Video)
+        </p>
+      </div>
+    </div>
+
+    <div class="column is-full">
+        <div class="content has-text-justified" style="margin-top: 0rem;">
+            <p>
+              <b>Example Result:</b> 
+              The "Moving" image on the right is registered to the "Fixed" image on the right; the "Moved" middle column shows samples of the resulting registration.
+              Our <b>Structured SIR</b> results yield coherent, plausible samples with greater variability than standard variational posteriors leading to improved calibration. 
+            </p>
+        </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- <section class="section has-background-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 section-title has-text-centered">Experimental Results</h2>
+    <div id="video-carousel" class="carousel results-carousel">
+      
+      <div class="item">
+        <video poster="./static/videos/mano_placeholder.png" id="video1" autoplay controls muted loop playsinline height="100%">
+          <source src="./static/videos/SIR_3_X.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="carousel-item-caption">
+            Our Structured SIR Result
+        </div>
+      </div>
+      <div class="item">
+        <video poster="./static/videos/smal_placeholder.png" id="video1" autoplay controls muted loop playsinline height="100%">
+          <source src="./static/videos/V_3_X.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="carousel-item-caption">
+            Standard Variational Result
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section> -->
 
 <!-- <section class="section">
   <div class="container is-max-desktop">
